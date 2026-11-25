@@ -1,41 +1,134 @@
-body {
+* {
+  box-sizing: border-box;
   margin: 0;
-  font-family: system-ui, sans-serif;
-}
-
-header,
-main {
-  max-width: 70rem;
-  margin: 0 auto;
-  padding: 1rem;
-}
-
-#programme {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-  gap: 1rem;
-  list-style: none; 
   padding: 0;
 }
 
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background-color: #0b0b0c;
+  color: #f5f3ef;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* En-tête gala */
+header {
+  background: linear-gradient(180deg, #141416 0%, #0b0b0c 100%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+  padding: 2.5rem 1.5rem 2rem;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #d4af37;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* Onglets filtres minimalistes */
+.filtres {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 1rem;
+}
+
+.filtres button {
+  padding: 0.6rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: #9e9a93;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filtres button:hover {
+  color: #f5f3ef;
+  border-color: rgba(212, 175, 55, 0.35);
+}
+
+.filtres button.actif {
+  background-color: #d4af37;
+  color: #0b0b0c;
+  font-weight: 700;
+}
+
+/* Grille de cartes */
+#programme {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1.25rem;
+}
+
 .carte {
-  background: #ffffff;
-  border-radius: 12px;
-  padding: 1rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  background-color: #141416;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-top: 2px solid #d4af37;
+  border-radius: 6px;
+  padding: 1.4rem;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.65rem;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.carte img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  border-radius: 8px;
+.carte:hover {
+  transform: translateY(-3px);
+  border-color: rgba(212, 175, 55, 0.65);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
 }
 
-.carte .annee {
-  font-weight: bold;
-  color: #c59b27; 
+.carte .jour {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #d4af37;
+}
+
+.carte h3 {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #f5f3ef;
+  margin-bottom: 0.5rem;
+}
+
+.carte .horaire {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+  color: #b5b0a6;
+}
+
+/* Variation subtile des nuances d'or selon le jour */
+.carte[data-jour="vendredi"] {
+  border-top-color: #a68523;
+}
+
+.carte[data-jour="samedi"] {
+  border-top-color: #d4af37;
+}
+
+.carte[data-jour="dimanche"] {
+  border-top-color: #f3d56b;
 }

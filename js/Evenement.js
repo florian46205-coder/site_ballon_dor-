@@ -1,21 +1,30 @@
 class Evenement {
-  constructor(annee, nom, age, club, stats, image) {
-    this.annee = annee;
-    this.nom = nom;
-    this.age = age;
-    this.club = club;
-    this.stats = stats;
-    this.image = image; 
+  constructor(titre, jour, heureDebut, duree) {
+    this.titre = titre;
+    this.jour = jour;
+    this.heureDebut = heureDebut;
+    this.duree = duree;
+  }
+
+  heureFin() {
+    const heures = Number(this.heureDebut.slice(0, 2));
+    const minutes = Number(this.heureDebut.slice(3, 5));
+    const total = heures * 60 + minutes + this.duree;
+
+    let h = Math.floor(total / 60) % 24;
+    let m = total % 60;
+    if (h < 10) h = "0" + h;
+    if (m < 10) m = "0" + m;
+
+    return h + ":" + m;
   }
 
   carte() {
     return `
-      <li class="carte" data-annee="${this.annee}">
-        <img src="${this.image}" alt="${this.nom}" class="photo-joueur">
-        <span class="annee">${this.annee}</span>
-        <h3>${this.nom}</h3>
-        <p class="details">${this.age} ans · ${this.club}</p>
-        <p class="stats">${this.stats}</p>
+      <li class="carte" data-jour="${this.jour}">
+        <span class="jour">${this.jour.toUpperCase()}</span>
+        <h3>${this.titre}</h3>
+        <p class="horaire">${this.heureDebut} → ${this.heureFin()}</p>
       </li>
     `;
   }
