@@ -3,27 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Festival Ballon d'Or</title>
+  <title>Ballon d'Or — Accueil</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header>
-    <h1>Festival Ballon d'Or</h1>
+    <div class="header-top">
+      <a href="index.html" class="logo">
+        <img src="Ballon_d_Or_logo.png" alt="Logo Ballon d'Or">
+        <span>Ballon d'Or</span>
+      </a>
+      <nav class="menu">
+        <a href="actualite.html">Actualité</a>
+        <a href="programme.html">Programme</a>
+        <a href="gagnants.html">Liste des gagnants</a>
+        <a href="mini-jeux.html">Mini-jeux</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <div class="filtres">
-      <button id="tout" class="actif" aria-pressed="true">Tout voir</button>
-      <button id="vendredi" aria-pressed="false">Vendredi</button>
-      <button id="samedi" aria-pressed="false">Samedi</button>
-      <button id="dimanche" aria-pressed="false">Dimanche</button>
-    </div>
-
-    <ul id="programme"></ul>
+    <section class="hero">
+      <img src="Ballon_d_Or_logo.png" alt="Trophée Ballon d'Or" class="hero-logo">
+      <h1>L'histoire d'une légende</h1>
+      <p>
+        Depuis 1956, le Ballon d'Or récompense le meilleur footballeur de la planète. Découvrez les dernières actualités, le programme de la cérémonie, le palmarès complet et testez vos connaissances.
+      </p>
+      <div class="hero-actions">
+        <a href="programme.html" class="btn-or">Voir le programme</a>
+        <a href="gagnants.html" class="btn-contour">Le palmarès</a>
+      </div>
+    </section>
   </main>
-
-  <script src="js/Evenement.js"></script>
-  <script src="data/evenements.js"></script>
-  <script src="js/main.js"></script>
 </body>
 </html>
