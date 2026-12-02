@@ -25,12 +25,19 @@
   <main>
     <h1 class="titre-page titre-centre">Programme du week-end</h1>
 
+    <div class="recherche-box">
+      <label for="recherche">Rechercher un événement</label>
+      <input type="search" id="recherche" placeholder="Ex : cérémonie, quiz, trophée...">
+    </div>
+
     <div class="filtres">
       <button id="tout" class="actif" aria-pressed="true">Tout voir</button>
       <button id="vendredi" aria-pressed="false">Vendredi</button>
       <button id="samedi" aria-pressed="false">Samedi</button>
       <button id="dimanche" aria-pressed="false">Dimanche</button>
     </div>
+
+    <p id="compteur" class="compteur" aria-live="polite"></p>
 
     <ul id="programme" class="grille-cartes"></ul>
   </main>
